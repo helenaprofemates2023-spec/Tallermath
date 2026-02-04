@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taller de Números Enteros - Colegio Divino Salvador</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* ENCABEZADO DEL COLEGIO */
+        .school-header {
+            text-align: center;
+            margin-bottom: 25px;
+            padding: 20px;
+            background-color: #2c3e50;
+            color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .school-name {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #f1c40f;
+        }
+        
+        .school-motto {
+            font-style: italic;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            color: #ecf0f1;
+        }
+        
+        .worksheet-info {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 1.1rem;
+        }
+        
+        .worksheet-title {
+            font-weight: bold;
+            color: #f1c40f;
+        }
+        
+        .teacher-info {
+            font-weight: bold;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #4a6fa5;
+        }
+        
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+        
+        .subtitle {
+            color: #4a6fa5;
+            font-size: 1.2rem;
+        }
+        
+        .video-section {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .video-container {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .video-title {
+            background-color: #4a6fa5;
+            color: white;
+            padding: 12px 15px;
+            font-weight: bold;
+        }
+        
+        .video-wrapper {
+            position: relative;
+            padding-bottom: 56.25%;
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        
+        .worksheet {
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .section-title {
+            color: #2c3e50;
+            border-left: 5px solid #4a6fa5;
+            padding-left: 15px;
+            margin: 25px 0 15px 0;
+        }
+        
+        .exercise {
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #e0e0e0;
+        }
+        
+        .exercise:last-child {
+            border-bottom: none;
+        }
+        
+        .exercise h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .exercise p {
+            margin-bottom: 10px;
+        }
+        
+        .answer-space {
+            display: inline-block;
+            width: 120px;
+            border-bottom: 1px solid #333;
+            margin: 0 10px;
+            text-align: center;
+        }
+        
+        /* ESTILOS PARA LA RECTA NUMÉRICA VACÍA (PUNTO 2) */
+        .empty-number-line-container {
+            margin: 20px 0;
+        }
+        
+        .number-line-instruction {
+            font-style: italic;
+            color: #4a6fa5;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .number-line-wrapper {
+            position: relative;
+            height: 100px;
+            margin: 30px 0;
+        }
+        
+        .number-line-axis {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background-color: #000;
+            transform: translateY(-50%);
+        }
+        
+        .number-line-ticks {
+            display: flex;
+            justify-content: space-between;
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            transform: translateY(-50%);
+        }
+        
+        .tick {
+            position: relative;
+            width: 1px;
+            height: 10px;
+            background-color: #666;
+            top: -5px;
+        }
+        
+        .tick-label {
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 12px;
+            color: #666;
+            min-width: 20px;
+            text-align: center;
+        }
+        
+        .student-drawing-space {
+            height: 150px;
+            border: 2px dashed #4a6fa5;
+            border-radius: 8px;
+            margin-top: 20px;
+            background-color: #f9f9f9;
+            padding: 15px;
+        }
+        
+        .drawing-instruction {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 10px;
+        }
+        
+        .comparison {
+            display: inline-block;
+            margin: 0 5px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .help-section {
+            background: #e8f4f8;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 768px) {
+            .video-section {
+                flex-direction: column;
+            }
+            
+            .video-container {
+                width: 100%;
+            }
+            
+            .worksheet {
+                padding: 20px;
+            }
+            
+            .worksheet-info {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .number-line-wrapper {
+                height: 80px;
+                margin: 20px 0;
+            }
+            
+            .tick-label {
+                font-size: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ENCABEZADO DEL COLEGIO -->
+    <div class="school-header">
+        <div class="school-name">COLEGIO DIVINO SALVADOR</div>
+        <div class="school-motto">"Eduquemos niños y niñas para que sean hombres y mujeres de bien"</div>
+        <div class="worksheet-info">
+            <div class="worksheet-title">TALLER MATEMÁTICAS 7°</div>
+            <div class="teacher-info">DOCENTE: HELENA MÉNDEZ SOTO</div>
+        </div>
+    </div>
+    
+    <header>
+        <h1>Taller de Números Enteros</h1>
+        <p class="subtitle">Representación, comparación y operaciones con números positivos y negativos</p>
+    </header>
+    
+    <div class="video-section">
+        <div class="video-container">
+            <div class="video-title">Video 1: Introducción a los números enteros</div>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/5HE66809NYI" 
+                        title="Video educativo sobre números enteros" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+        
+        <div class="video-container">
+            <div class="video-title">Video 2: Operaciones con números enteros</div>
+            <div class="video-wrapper">
+                <iframe src="https://www.youtube.com/embed/dayfz0ff1Mc" 
+                        title="Video educativo sobre operaciones con números enteros" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                </iframe>
+            </div>
+        </div>
+    </div>
+    
+    <div class="worksheet">
+        <h2 class="section-title">Taller de práctica</h2>
+        
+        <div class="exercise">
+            <h3>1. Representa las siguientes situaciones utilizando números positivos o negativos</h3>
+            <p>a) Un submarino se encuentra a 25 metros bajo el nivel del mar. <span class="answer-space"></span></p>
+            <p>b) Macarena tiene una deuda de $2530 pesos en la panadería. <span class="answer-space"></span></p>
+            <p>c) Cristóbal ganó 2 décimas para la prueba. <span class="answer-space"></span></p>
+            <p>d) En Temuco se pronostican 2° bajo cero para mañana. <span class="answer-space"></span></p>
+            <p>e) La carne congelada se debe conservar a 18 grados bajo cero. <span class="answer-space"></span></p>
+        </div>
+        
+        <div class="exercise">
+            <h3>2. Ubica en la recta numérica los siguientes números enteros: 2, 4, -5 y -2</h3>
+            
+            <div class="empty-number-line-container">
+                <p class="number-line-instruction">Dibuja los puntos en la recta numérica para representar los números indicados</p>
+                
+                <!-- Recta numérica vacía -->
+                <div class="number-line-wrapper">
+                    <!-- Eje horizontal -->
+                    <div class="number-line-axis"></div>
+                    
+                    <!-- Marcas de la recta numérica -->
+                    <div class="number-line-ticks">
+                        <!-- Generamos las marcas de -6 a 6 -->
+                        <div class="tick-container" style="position: absolute; left: 0%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">-6</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 8.33%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">-5</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 16.66%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">-4</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 25%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">-3</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 33.33%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">-2</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 41.66%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">-1</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 50%;">
+                            <div class="tick" style="height: 15px; background-color: #000;"></div>
+                            <div class="tick-label">0</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 58.33%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">1</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 66.66%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">2</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 75%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">3</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 83.33%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">4</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 91.66%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">5</div>
+                        </div>
+                        <div class="tick-container" style="position: absolute; left: 100%;">
+                            <div class="tick"></div>
+                            <div class="tick-label">6</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Espacio para que los estudiantes dibujen -->
+                <div class="student-drawing-space">
+                    <p class="drawing-instruction">Dibuja aquí los puntos para los números: <strong>2, 4, -5 y -2</strong></p>
+                    <!-- Los estudiantes pueden dibujar en este espacio -->
+                </div>
+            </div>
+        </div>
+        
+        <div class="exercise">
+            <h3>3. Escribe el signo menor (<) o mayor (>), según corresponda</h3>
+            <p>a) -5 <span class="comparison">______</span> -4</p>
+            <p>b) -7 <span class="comparison">______</span> 8</p>
+            <p>c) 0 <span class="comparison">______</span> -10</p>
+            <p>d) -4 <span class="comparison">______</span> 3</p>
+            <p>e) 8 <span class="comparison">______</span> -9</p>
+        </div>
+        
+        <div class="exercise">
+            <h3>4. Ordena de menor a mayor los números enteros: –6, –26, 16, 6, –16 y 26</h3>
+            <p><span class="answer-space"></span> < <span class="answer-space"></span> < <span class="answer-space"></span> < <span class="answer-space"></span> < <span class="answer-space"></span> < <span class="answer-space"></span></p>
+        </div>
+        
+        <div class="exercise">
+            <h3>5. Resuelve los siguientes problemas</h3>
+            <p>b) María subió a un ascensor en el nivel -3. Si necesita llegar al nivel -1, ¿cuántos pisos debe subir?</p>
+            <p class="answer-space" style="width:100%; height:30px; margin-top:10px;"></p>
+            
+            <p>c) Un día de invierno la temperatura mínima fue un grado bajo cero y la máxima, once grados sobre cero. ¿Cuál fue la diferencia entre la temperatura mínima y la máxima durante ese día?</p>
+            <p class="answer-space" style="width:100%; height:30px; margin-top:10px;"></p>
+            
+            <p>d) La montaña más alta de Marte tiene 70 000 pies de altura y el cañón más profundo —26 000 pies. ¿Cuál es la diferencia entre estos números?</p>
+            <p class="answer-space" style="width:100%; height:30px; margin-top:10px;"></p>
+            
+            <p>e) Ayer a las nueve de la mañana, la temperatura era de 15 °C. A medio día había subido 6 °C, a las cinco de la tarde marcaba 3 °C más, a las nueve de la noche había bajado 7 °C y a las doce de la noche descendió otros 4 °C. ¿Qué temperatura marcó el termómetro a medianoche?</p>
+            <p class="answer-space" style="width:100%; height:30px; margin-top:10px;"></p>
+        </div>
+    </div>
+    
+    <!-- Botón de impresión -->
+    <div style="text-align: center; margin: 20px;">
+        <button onclick="window.print()" style="
+            background-color: #4a6fa5;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        ">
+            📄 Imprimir Taller
+        </button>
+    </div>
+    
+    <!-- Sección de ayuda -->
+    <div class="help-section">
+        <h4>❓ ¿Cómo usar este taller?</h4>
+        <p>1. <strong>Ve los videos</strong> para entender los conceptos</p>
+        <p>2. <strong>Resuelve los ejercicios</strong> en tu cuaderno</p>
+        <p>3. <strong>Para el punto 2:</strong> Dibuja puntos en la recta numérica para los números indicados</p>
+        <p>4. <strong>Para imprimir:</strong> Usa el botón "Imprimir Taller"</p>
+    </div>
+    
+    <div class="footer">
+        <p>Taller de Matemáticas - Números Enteros | Colegio Divino Salvador</p>
+        <p>Recuerda ver los videos antes de resolver el taller para comprender mejor los conceptos.</p>
+    </div>
+</body>
+</html>
